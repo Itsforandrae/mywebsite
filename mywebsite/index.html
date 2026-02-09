@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PROTECTION -->
+  <script>
+    const loggedIn = localStorage.getItem("nvdc_logged_in");
+    if (loggedIn !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header>
+  <nav>
+  <a href="index.html">Home</a>
+  <a href="aboutus.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+  </header>
+
+  <main>
+    <div class="full-center-column">
+      <h1 class="title">NOVADECI PROPERTIES</h1>
+      <!-- Corrected Image -->
+      <img src="nvdcimage.jpeg.jpg" alt="NVDC Image" class="home-image">
+    </div>
+
+    <!-- NEW CONTENT SECTION -->
+    <section class="content-images" id="home">
+      <h2>OFFERS</h2>
+      <div class="content-grid">
+        <img src="RATES.jpg" alt="Rates Image">
+        <img src="for.png" alt="For Image">
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter">
+  &copy; 📞Contact us 09611112832.
+  <p>@NVDCProperties</p>
+  <p>📧 nvdcproperties@gmail.com</p>
+  <button id="hideFooterBtn" onclick="toggleFooter()">Hide Footer</button>
+</footer>
+
+<button id="showFooterBtn" onclick="toggleFooter()">Show Footer</button>
+
+
+  <script>
+    function logout() {
+      localStorage.removeItem("nvdc_logged_in");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
+<script>
+  function toggleFooter() {
+    const footer = document.getElementById("siteFooter");
+    const showBtn = document.getElementById("showFooterBtn");
+
+    if (footer.style.display === "none") {
+      footer.style.display = "block";
+      showBtn.style.display = "none";
+    } else {
+      footer.style.display = "none";
+      showBtn.style.display = "block";
+    }
+  }
+</script>
